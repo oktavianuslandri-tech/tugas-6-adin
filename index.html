@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas 6 Kriptografi - Cipher Block Chaining (CBC)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">TUGAS 6 KRIPTOGRAFI</p>
+  <h1>Cipher Block Chaining (CBC)</h1>
+  <p class="subtitle">Flowchart dan pengerjaan enkripsi serta dekripsi, dijelaskan langkah demi langkah.</p>
+  <nav class="nav">
+    <a href="#soal1" class="nav-btn active">Soal 1</a>
+    <a href="#soal2" class="nav-btn">Soal 2</a>
+    <button id="printBtn" type="button">Cetak</button>
+  </nav>
+</header>
+<main>
+<section class="card intro">
+  <h2>Cara kerja CBC</h2>
+  <p>Plaintext dipotong menjadi blok-blok. Enkripsi tiap blok di-XOR dengan blok sebelumnya (blok pertama dengan IV), lalu di-XOR dengan kunci. Hasilnya jadi pasangan blok berikutnya, begitu terus seperti rantai. Dekripsi urutannya dibalik: ciphertext di-XOR kunci dulu, baru blok sebelumnya, sampai plaintext kembali seperti awal.</p>
+  <p class="hint">Klik kotak pada flowchart untuk menandai langkah yang sedang dibaca.</p>
+</section>
+
+<section id="soal1" class="card">
+  <h2>Soal 1</h2>
+  <div class="diketahui">
+    <div><span>Plaintext</span><strong class="mono">1100101111001010</strong></div>
+    <div><span>IV</span><strong class="mono">1010</strong></div>
+    <div><span>Kunci</span><strong class="mono">1100</strong></div>
+  </div>
+  <h3>Flowchart Soal 1</h3>
+  <div class="flow-grid"><div class="flow-col enc">
+<h4>ENKRIPSI</h4>
+<p class="formula">Ci = (Pi XOR C sebelumnya) XOR K</p>
+<div class="oval">MULAI</div><div class="arrow"></div>
+<div class="flow-box split"><strong>Potong plaintext per 4 bit</strong><span>1100 | 1011 | 1100 | 1010</span></div><div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 1</strong>
+<span>1100 XOR IV 1010 = 0110</span>
+<span>0110 XOR K 1100 = 1010</span>
+<strong>C1 = 1010</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 2</strong>
+<span>1011 XOR C1 1010 = 0001</span>
+<span>0001 XOR K 1100 = 1101</span>
+<strong>C2 = 1101</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 3</strong>
+<span>1100 XOR C2 1101 = 0001</span>
+<span>0001 XOR K 1100 = 1101</span>
+<strong>C3 = 1101</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 4</strong>
+<span>1010 XOR C3 1101 = 0111</span>
+<span>0111 XOR K 1100 = 1011</span>
+<strong>C4 = 1011</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box result"><strong>Ciphertext:</strong><span class="mono big">1010110111011011</span></div>
+<div class="arrow"></div><div class="oval">SELESAI</div></div><div class="flow-col dec">
+<h4>DEKRIPSI</h4>
+<p class="formula">Pi = (Ci XOR K) XOR C sebelumnya</p>
+<div class="oval">MULAI</div><div class="arrow"></div>
+<div class="flow-box split"><strong>Ciphertext per 4 bit</strong><span>1010 | 1101 | 1101 | 1011</span></div><div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 1</strong>
+<span>C1 1010 XOR K 1100 = 0110</span>
+<span>0110 XOR IV 1010 = 1100</span>
+<strong>P1 = 1100</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 2</strong>
+<span>C2 1101 XOR K 1100 = 0001</span>
+<span>0001 XOR C1 1010 = 1011</span>
+<strong>P2 = 1011</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 3</strong>
+<span>C3 1101 XOR K 1100 = 0001</span>
+<span>0001 XOR C2 1101 = 1100</span>
+<strong>P3 = 1100</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 4</strong>
+<span>C4 1011 XOR K 1100 = 0111</span>
+<span>0111 XOR C3 1101 = 1010</span>
+<strong>P4 = 1010</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box result"><strong>Plaintext kembali:</strong><span class="mono big">1100101111001010</span></div>
+<div class="arrow"></div><div class="oval">SELESAI</div></div></div>
+  <h3>Pengerjaan Soal 1</h3>
+  
+<p class="cara-kerja"><strong>Cara kerja:</strong> plaintext dipotong per 4 bit. Enkripsi tiap blok di-XOR dengan blok sebelumnya (blok pertama dengan IV), lalu di-XOR dengan kunci. Hasilnya jadi pasangan blok berikutnya, begitu terus seperti rantai. Dekripsi urutannya dibalik: ciphertext di-XOR kunci dulu, baru blok sebelumnya, sampai plaintext kembali seperti awal.</p>
+<h4>Enkripsi</h4>
+<p><strong>Blok pertama.</strong> Karena belum ada ciphertext sebelumnya, plaintext <span class="mono">1100</span> di-XOR dengan IV <span class="mono">1010</span> hasilnya <span class="mono">0110</span>, lalu di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">1010</span>. Jadi <strong>C1 = 1010</strong>, dan hasil ini jadi pasangan blok berikutnya.</p>
+<p><strong>Blok kedua.</strong> Plaintext <span class="mono">1011</span> di-XOR dengan C1 <span class="mono">1010</span> hasilnya <span class="mono">0001</span>, lalu di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">1101</span>. Jadi <strong>C2 = 1101</strong>.</p>
+<p><strong>Blok ketiga.</strong> Plaintext <span class="mono">1100</span> di-XOR dengan C2 <span class="mono">1101</span> hasilnya <span class="mono">0001</span>, lalu di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">1101</span>. Jadi <strong>C3 = 1101</strong>.</p>
+<p><strong>Blok keempat.</strong> Plaintext <span class="mono">1010</span> di-XOR dengan C3 <span class="mono">1101</span> hasilnya <span class="mono">0111</span>, lalu di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">1011</span>. Jadi <strong>C4 = 1011</strong>.</p>
+<p class="kesimpulan">Semua ciphertext digabung, hasil enkripsi soal 1 adalah <span class="mono">1010110111011011</span>.</p>
+<h4>Dekripsi</h4>
+<p>Urutannya dibalik: ciphertext di-XOR dengan kunci dulu, baru di-XOR dengan blok sebelumnya.</p>
+<p><strong>Blok pertama.</strong> C1 <span class="mono">1010</span> di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">0110</span>, lalu di-XOR dengan IV <span class="mono">1010</span> hasilnya <span class="mono">1100</span>. Jadi <strong>P1 = 1100</strong>.</p>
+<p><strong>Blok kedua.</strong> C2 <span class="mono">1101</span> di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">0001</span>, lalu di-XOR dengan C1 <span class="mono">1010</span> hasilnya <span class="mono">1011</span>. Jadi <strong>P2 = 1011</strong>.</p>
+<p><strong>Blok ketiga.</strong> C3 <span class="mono">1101</span> di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">0001</span>, lalu di-XOR dengan C2 <span class="mono">1101</span> hasilnya <span class="mono">1100</span>. Jadi <strong>P3 = 1100</strong>.</p>
+<p><strong>Blok keempat.</strong> C4 <span class="mono">1011</span> di-XOR dengan kunci <span class="mono">1100</span> hasilnya <span class="mono">0111</span>, lalu di-XOR dengan C3 <span class="mono">1101</span> hasilnya <span class="mono">1010</span>. Jadi <strong>P4 = 1010</strong>.</p>
+<p class="kesimpulan">Plaintext kembali menjadi <span class="mono">1100101111001010</span>, sama persis dengan plaintext awal, berarti pengerjaannya benar.</p>
+
+</section>
+
+<section id="soal2" class="card">
+  <h2>Soal 2</h2>
+  <div class="diketahui">
+    <div><span>Plaintext</span><strong class="mono">728A6B</strong></div>
+    <div><span>IV</span><strong class="mono">16</strong></div>
+    <div><span>Kunci</span><strong class="mono">3F</strong></div>
+  </div>
+  <h3>Flowchart Soal 2</h3>
+  <div class="flow-grid"><div class="flow-col enc">
+<h4>ENKRIPSI</h4>
+<p class="formula">Ci = (Pi XOR C sebelumnya) XOR K</p>
+<div class="oval">MULAI</div><div class="arrow"></div>
+<div class="flow-box split"><strong>Potong plaintext per 2 digit</strong><span>72 | 8A | 6B</span></div><div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 1</strong>
+<span>72 XOR IV 16 = 64</span>
+<span>64 XOR K 3F = 5B</span>
+<strong>C1 = 5B</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 2</strong>
+<span>8A XOR C1 5B = D1</span>
+<span>D1 XOR K 3F = EE</span>
+<strong>C2 = EE</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 3</strong>
+<span>6B XOR C2 EE = 85</span>
+<span>85 XOR K 3F = BA</span>
+<strong>C3 = BA</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box result"><strong>Ciphertext:</strong><span class="mono big">5BEEBA</span></div>
+<div class="arrow"></div><div class="oval">SELESAI</div></div><div class="flow-col dec">
+<h4>DEKRIPSI</h4>
+<p class="formula">Pi = (Ci XOR K) XOR C sebelumnya</p>
+<div class="oval">MULAI</div><div class="arrow"></div>
+<div class="flow-box split"><strong>Ciphertext per 2 digit</strong><span>5B | EE | BA</span></div><div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 1</strong>
+<span>C1 5B XOR K 3F = 64</span>
+<span>64 XOR IV 16 = 72</span>
+<strong>P1 = 72</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 2</strong>
+<span>C2 EE XOR K 3F = D1</span>
+<span>D1 XOR C1 5B = 8A</span>
+<strong>P2 = 8A</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box block">
+<strong>Blok 3</strong>
+<span>C3 BA XOR K 3F = 85</span>
+<span>85 XOR C2 EE = 6B</span>
+<strong>P3 = 6B</strong>
+</div>
+<div class="arrow"></div>
+<div class="flow-box result"><strong>Plaintext kembali:</strong><span class="mono big">728A6B</span></div>
+<div class="arrow"></div><div class="oval">SELESAI</div></div></div>
+  <h3>Pengerjaan Soal 2</h3>
+  
+<p>Soal ini angkanya heksadesimal, jadi huruf itu angka: A itu 10, B itu 11, C itu 12, D itu 13, E itu 14, F itu 15. Plaintext <span class="mono">728A6B</span> dipotong per 2 digit menjadi <span class="mono">72 | 8A | 6B</span>. IV-nya <span class="mono">16</span>, kuncinya <span class="mono">3F</span>.</p>
+<h4>Enkripsi Soal 2</h4>
+<h5>Blok pertama</h5>
+<p>Karena ini blok pertama, belum ada ciphertext sebelumnya, jadi pasangannya memakai IV. Plaintext <span class="mono">72</span> di-XOR dengan IV <span class="mono">16</span>, dikerjakan per digit:</p><pre class="digit-xor">7 = 0111        2 = 0010
+1 = 0001        6 = 0110
+---- XOR        ---- XOR
+    0110 = 6        0100 = 4</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">64</span>.</p>
+<p>Sesudah itu hasil <span class="mono">64</span> dikunci dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">6 = 0110        4 = 0100
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    0101 = 5        1011 = B</pre><p class="hasil">Hasilnya <span class="mono">5B</span>. Ini ciphertext blok pertama, jadi <strong>C1 = 5B</strong>. Hasil ini jangan dibuang, karena dia jadi pasangan untuk blok berikutnya. Di sinilah rantainya berjalan.</p>
+<h5>Blok kedua</h5>
+<p>Plaintext-nya <span class="mono">8A</span>, pasangannya bukan IV lagi, tapi C1 yang baru didapat, yaitu <span class="mono">5B</span>:</p><pre class="digit-xor">8 = 1000        A = 1010
+5 = 0101        B = 1011
+---- XOR        ---- XOR
+    1101 = D        0001 = 1</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">D1</span>.</p>
+<p>Lalu hasil <span class="mono">D1</span> dikunci dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">D = 1101        1 = 0001
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    1110 = E        1110 = E</pre><p class="hasil">Hasilnya <span class="mono">EE</span>, jadi <strong>C2 = EE</strong>. Hasil ini lagi yang jadi pasangan blok ketiga.</p>
+<h5>Blok ketiga</h5>
+<p>Plaintext-nya <span class="mono">6B</span>, pasangannya C2, yaitu <span class="mono">EE</span>:</p><pre class="digit-xor">6 = 0110        B = 1011
+E = 1110        E = 1110
+---- XOR        ---- XOR
+    1000 = 8        0101 = 5</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">85</span>.</p>
+<p>Lalu hasil <span class="mono">85</span> dikunci dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">8 = 1000        5 = 0101
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    1011 = B        1010 = A</pre><p class="hasil">Hasilnya <span class="mono">BA</span>, jadi <strong>C3 = BA</strong>.</p>
+<p class="kesimpulan">Semua ciphertext digabung, hasil enkripsi soal 2 adalah <span class="mono">5BEEBA</span>.</p>
+<h4>Dekripsi Soal 2</h4>
+<p>Sekarang kuncinya dibuka lagi. Urutannya dibalik dari enkripsi: ciphertext di-XOR dengan kunci dulu, baru di-XOR dengan blok sebelumnya.</p>
+<h5>Blok pertama</h5>
+<p>C1 <span class="mono">5B</span> dibuka dulu dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">5 = 0101        B = 1011
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    0110 = 6        0100 = 4</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">64</span>.</p>
+<p>Karena ini blok pertama, pasangannya IV <span class="mono">16</span>:</p><pre class="digit-xor">6 = 0110        4 = 0100
+1 = 0001        6 = 0110
+---- XOR        ---- XOR
+    0111 = 7        0010 = 2</pre><p class="hasil">Hasilnya <span class="mono">72</span>, jadi <strong>P1 = 72</strong>. Ini plaintext blok pertama yang sudah kembali seperti semula.</p>
+<h5>Blok kedua</h5>
+<p>C2 <span class="mono">EE</span> dibuka dulu dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">E = 1110        E = 1110
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    1101 = D        0001 = 1</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">D1</span>.</p>
+<p>Lalu hasil <span class="mono">D1</span> di-XOR dengan C1, yaitu <span class="mono">5B</span>:</p><pre class="digit-xor">D = 1101        1 = 0001
+5 = 0101        B = 1011
+---- XOR        ---- XOR
+    1000 = 8        1010 = A</pre><p class="hasil">Hasilnya <span class="mono">8A</span>, jadi <strong>P2 = 8A</strong>.</p>
+<h5>Blok ketiga</h5>
+<p>C3 <span class="mono">BA</span> dibuka dulu dengan kunci <span class="mono">3F</span>:</p><pre class="digit-xor">B = 1011        A = 1010
+3 = 0011        F = 1111
+---- XOR        ---- XOR
+    1000 = 8        0101 = 5</pre><p class="hasil">Hasilnya digabung menjadi <span class="mono">85</span>.</p>
+<p>Lalu hasil <span class="mono">85</span> di-XOR dengan C2, yaitu <span class="mono">EE</span>:</p><pre class="digit-xor">8 = 1000        5 = 0101
+E = 1110        E = 1110
+---- XOR        ---- XOR
+    0110 = 6        1011 = B</pre><p class="hasil">Hasilnya <span class="mono">6B</span>, jadi <strong>P3 = 6B</strong>.</p>
+<p class="kesimpulan">Semua plaintext digabung kembali menjadi <span class="mono">728A6B</span>, sama persis dengan plaintext awal. Artinya enkripsi dan dekripsi soal 2 sudah benar.</p>
+
+</section>
+</main>
+<footer>Tugas 6 Kriptografi &middot; Cipher Block Chaining (CBC)</footer>
+<button id="topBtn" type="button" aria-label="Kembali ke atas">&uarr;</button>
+<script src="script.js"></script>
+</body>
+</html>
